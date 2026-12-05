@@ -1,0 +1,37 @@
+name: Publish approved Delivery Audit 0.2.0rc2
+
+on:
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: delivery-audit-pypi-0.2.0rc2
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: github.repository == 'darealrektrush/delivery-audit' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    environment: pypi
+    permissions:
+      id-token: write
+    steps:
+      - name: Download and verify approved distributions
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -- dist
+          cd dist
+          origin=https://raw.githubusercontent.com/darealrektrush/delivery-audit/33fd9f652acc2ad12be73a5b79301144083f1256/dist
+          wheel=rektrush_delivery_audit-0.2.0rc2-py3-none-any.whl
+          sdist=rektrush_delivery_audit-0.2.0rc2.tar.gz
+          curl --fail --silent --show-error --max-time 60 --output "$wheel" "$origin/$wheel"
+          curl --fail --silent --show-error --max-time 60 --output "$sdist" "$origin/$sdist"
+          sha256sum --check --strict <<'SUMS'
+          fe7fb813eeba5d452cbaca01e4c2e08fa6ad7bbbc1678f5e8d79649754254b66  rektrush_delivery_audit-0.2.0rc2-py3-none-any.whl
+          0ef8bc996a4e4c6260f950ba83431100e1894582f2f30f406666ba4f8115199b  rektrush_delivery_audit-0.2.0rc2.tar.gz
+          SUMS
+      - name: Publish the verified files with PyPI Trusted Publishing
+        uses: pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086 # v1.14.3
