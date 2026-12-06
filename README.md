@@ -4,11 +4,11 @@ Find out which webhook deliveries reached your receiver. Compare a sender export
 
 ## Try a delivery failure
 
-Install the wheel from its containing directory in an isolated environment. The wheel includes the sample data.
+Install the [pinned PyPI prerelease](https://pypi.org/project/rektrush-delivery-audit/0.2.0rc2/) in an isolated environment. The package includes both synthetic demos.
 
 ```sh
 python3 -m venv .venv
-.venv/bin/python -m pip install --no-index --no-deps ./rektrush_delivery_audit-0.2.0rc2-py3-none-any.whl
+.venv/bin/python -m pip install --index-url https://pypi.org/simple --no-deps rektrush-delivery-audit==0.2.0rc2
 .venv/bin/delivery-audit --demo clean --format text
 .venv/bin/delivery-audit --demo drift --format text
 ```
