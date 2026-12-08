@@ -28,6 +28,8 @@ Conflicts: 1
 IDs with identical retries: 0
 ```
 
+Tried either demo? If you’d like to share feedback, tell us the first installation step that was unclear or the first demo result you didn’t expect. A synthetic example is enough. Please keep production logs, payloads and credentials private. [Share field feedback](https://github.com/darealrektrush/delivery-audit/issues/new?template=field-feedback.yml).
+
 ## Compare a real GitHub receiver
 
 Choose one webhook and a settled time window. Gather the repository webhook **delivery details** for the sender and matching receiver records. A list of delivery summaries lacks the request payload. On the receiver side, use records from after your application's normal signature check containing the incoming delivery header and the parsed JSON body. Delivery Audit reads local files.
